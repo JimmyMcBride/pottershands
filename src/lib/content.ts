@@ -1,5 +1,5 @@
 export const donateUrl = 'https://pottershand.networkforgood.com/projects/168282-the-potter-s-hands';
-export const emailAddress = 'pottershandsglobal@gmail.com';
+export const emailAddress = 'lauren@thepottershandsglobal.org';
 export const ein = '38-4166050';
 
 export type NavItem = {
@@ -13,6 +13,19 @@ export const navItems: NavItem[] = [
 	{ label: 'About', href: '/about-us' },
 	{ label: 'Get Involved', href: '/get-involved' },
 	{ label: 'Contact', href: '/contact' }
+];
+
+export type PartnerOrganization = {
+	name: string;
+	href: string;
+};
+
+export const partnerOrganizations: PartnerOrganization[] = [
+	{ name: 'Harvest Bridge', href: 'https://harvestbridge.org/' },
+	{ name: 'Faith Comes By Hearing', href: 'https://www.faithcomesbyhearing.com/' },
+	{ name: 'Mission India', href: 'https://missionindia.org/' },
+	{ name: 'Missionary Ventures', href: 'https://mvi.org/' },
+	{ name: 'FM418.org', href: 'http://fm418.org/' }
 ];
 
 export type Ministry = {

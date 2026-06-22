@@ -1,9 +1,27 @@
 <script lang="ts">
-	import { ArrowRight, BookOpen, Droplets, GraduationCap, HeartHandshake, Mail, MapPin, ShieldCheck } from 'lucide-svelte';
+	import {
+		ArrowRight,
+		BookOpen,
+		Droplets,
+		ExternalLink,
+		GraduationCap,
+		HeartHandshake,
+		Mail,
+		MapPin,
+		ShieldCheck
+	} from 'lucide-svelte';
 	import MinistryCard from '$lib/components/MinistryCard.svelte';
 	import QuoteBlock from '$lib/components/QuoteBlock.svelte';
 	import SectionIntro from '$lib/components/SectionIntro.svelte';
-	import { donateUrl, ein, givingLevels, involvementActions, ministries } from '$lib/content';
+	import {
+		donateUrl,
+		ein,
+		emailAddress,
+		givingLevels,
+		involvementActions,
+		ministries,
+		partnerOrganizations
+	} from '$lib/content';
 
 	const featuredMinistries = ministries.slice(0, 4);
 	const stats = [
@@ -69,6 +87,24 @@
 				From children abandoned at train stations to widows without safe water, the ministry focuses on
 				holistic restoration: urgent care today and durable opportunity tomorrow.
 			</p>
+		</div>
+	</div>
+</section>
+
+<section class="section partners-section">
+	<div class="container">
+		<SectionIntro
+			eyebrow="Trusted relationships"
+			title="Organizations serving alongside the mission."
+			text="The Potter's Hands Global works with mission partners who share a commitment to gospel hope, local leadership, and practical care."
+		/>
+		<div class="partner-grid">
+			{#each partnerOrganizations as partner}
+				<a class="partner-link surface" href={partner.href} target="_blank" rel="noreferrer">
+					<span>{partner.name}</span>
+					<ExternalLink size={18} aria-hidden="true" />
+				</a>
+			{/each}
 		</div>
 	</div>
 </section>
@@ -165,7 +201,7 @@
 				<ShieldCheck size={21} aria-hidden="true" />
 				501(c)(3) EIN {ein}
 			</div>
-			<a class="button button-soft" href="mailto:pottershandsglobal@gmail.com">
+			<a class="button button-soft" href={`mailto:${emailAddress}`}>
 				<Mail size={18} aria-hidden="true" />
 				Ask a question
 			</a>
@@ -271,6 +307,45 @@
 		grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
 		gap: var(--space-lg);
 		margin-top: var(--space-3xl);
+	}
+
+	.partners-section {
+		background: oklch(92% 0.036 82);
+	}
+
+	.partner-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: var(--space-md);
+		margin-top: var(--space-2xl);
+	}
+
+	.partner-link {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--space-lg);
+		min-height: 5rem;
+		padding: 1rem 1.1rem;
+		color: var(--ink);
+		font-weight: 900;
+		line-height: 1.2;
+		text-decoration: none;
+		transition:
+			transform 180ms ease,
+			background 180ms ease,
+			border-color 180ms ease;
+	}
+
+	.partner-link:hover {
+		transform: translateY(-2px);
+		border-color: oklch(67% 0.055 80 / 0.55);
+		background: var(--paper);
+	}
+
+	.partner-link :global(svg) {
+		flex: 0 0 auto;
+		color: var(--clay-deep);
 	}
 
 	.focus-item {
@@ -482,6 +557,10 @@
 		.giving-row {
 			grid-template-columns: 1fr;
 			gap: var(--space-sm);
+		}
+
+		.partner-link {
+			min-height: 4.5rem;
 		}
 	}
 </style>
