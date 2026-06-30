@@ -1,5 +1,17 @@
 {
 	"buildCommand": "bun run build",
 	"outputDirectory": "build",
-	"installCommand": "bun install"
+	"installCommand": "bun install",
+	"cleanUrls": true,
+	"headers": [
+		{
+			"source": "/images/(.*)",
+			"headers": [
+				{
+					"key": "Cache-Control",
+					"value": "public, max-age=31536000, immutable"
+				}
+			]
+		}
+	]
 }
