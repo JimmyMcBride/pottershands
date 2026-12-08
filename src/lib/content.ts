@@ -1,5 +1,5 @@
 export const donateUrl = 'https://pottershand.networkforgood.com/projects/168282-the-potter-s-hands';
-export const emailAddress = 'lauren@thepottershandsglobal.org';
+export const emailAddress = 'hello@thepottershandsglobal.com';
 export const ein = '38-4166050';
 
 export type NavItem = {
